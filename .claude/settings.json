@@ -1,0 +1,65 @@
+{
+  "permissions": {
+    "defaultMode": "acceptEdits",
+    "disableBypassPermissionsMode": "disable",
+    "allow": [
+      "Bash(composer qa:*)",
+      "Bash(vendor/bin/pest:*)",
+      "Bash(vendor/bin/pint:*)",
+      "Bash(vendor/bin/phpstan:*)",
+      "Bash(php artisan test:*)",
+      "Bash(php artisan make:*)",
+      "Bash(git status)",
+      "Bash(git diff:*)",
+      "Bash(gh issue view:*)",
+      "Bash(gh pr view:*)",
+      "Bash(flutter test:*)",
+      "Bash(flutter analyze:*)"
+    ],
+    "ask": [
+      "Bash(composer require:*)",
+      "Bash(flutter pub add:*)",
+      "Bash(npm install:*)",
+      "Bash(git push:*)",
+      "Bash(gh pr create:*)",
+      "Edit(./.github/**)",
+      "Edit(./.claude/**)",
+      "Edit(./CLAUDE.md)",
+      "Edit(./scripts/agent-guard.sh)",
+      "Edit(./scripts/git-hooks/**)",
+      "Edit(./phpstan-baseline.neon)"
+    ],
+    "deny": [
+      "Read(./.env)",
+      "Read(./.env.production*)",
+      "Edit(./database/data/regulasi/**)",
+      "Write(./database/data/regulasi/**)",
+      "Edit(./tests/Fixtures/payroll/**)",
+      "Write(./tests/Fixtures/payroll/**)",
+      "Bash(php artisan migrate:fresh:*)",
+      "Bash(php artisan db:wipe:*)",
+      "Bash(git push --force:*)",
+      "Bash(git push origin main:*)",
+      "Bash(ssh:*)",
+      "Bash(scp:*)",
+      "Bash(curl:*)",
+      "Bash(wget:*)"
+    ]
+  },
+  "env": {
+    "CLAUDE_CODE_MAX_SUBAGENT_SPAWN_DEPTH": "1"
+  },
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Edit|Write|NotebookEdit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "\"$CLAUDE_PROJECT_DIR\"/scripts/agent-guard.sh"
+          }
+        ]
+      }
+    ]
+  }
+}

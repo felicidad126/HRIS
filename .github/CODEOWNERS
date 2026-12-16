@@ -1,0 +1,37 @@
+# Pemilik kode: perubahan di path ini wajib direview orang yang tercantum.
+# Berlaku bila "Require review from Code Owners" aktif di proteksi branch main.
+# Baris yang cocok paling bawah yang dipakai. Satu path per baris.
+#
+# Sementara semua path dipegang lead developer. Tambahkan cadangan lead developer
+# di setiap baris setelah ditunjuk (lihat risiko "Lead developer belum punya cadangan").
+
+# Semua file
+*                               @felicidad126
+
+# Guardrail agent dan CI: agent tidak boleh melonggarkan aturannya sendiri
+/.github/                       @felicidad126
+/.claude/                       @felicidad126
+/CLAUDE.md                      @felicidad126
+/.ai/                           @felicidad126
+/scripts/                       @felicidad126
+
+# Data regulasi dan kasus uji payroll: hanya manusia, dari baris Notion yang terverifikasi
+/database/data/regulasi/        @felicidad126
+/tests/Fixtures/payroll/        @felicidad126
+
+# Skema database (termasuk kolom data pribadi)
+/database/migrations/           @felicidad126
+
+# Keamanan aplikasi: hak akses, model (casts/hidden), konfigurasi sensitif
+/app/Policies/                  @felicidad126
+/app/Models/                    @felicidad126
+/config/auth.php                @felicidad126
+/config/session.php             @felicidad126
+/config/filesystems.php         @felicidad126
+/config/logging.php             @felicidad126
+
+# Dependensi
+/composer.json                  @felicidad126
+/composer.lock                  @felicidad126
+/mobile/pubspec.yaml            @felicidad126
+/mobile/pubspec.lock            @felicidad126

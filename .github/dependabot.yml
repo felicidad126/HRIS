@@ -1,0 +1,8 @@
+version: 2
+updates:
+  # Action di workflow dipin ke SHA commit. Dependabot membuat PR saat ada versi baru.
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 5
