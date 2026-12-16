@@ -158,4 +158,5 @@ Ekspor dibatalkan seluruhnya, tanpa menulis file, bila:
 python3 -m unittest discover -s scripts/tests
 ```
 
-Semua kode dan angka di tes fiktif.
+Semua kode dan angka di tes fiktif. Tes yang sama dijalankan otomatis di CI lewat workflow
+`tes-skrip` pada setiap pull request dan push ke `main`.
