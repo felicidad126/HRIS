@@ -1,0 +1,12 @@
+#!/usr/bin/env sh
+# Hook pre-commit: tolak commit yang mengandung rahasia (password, token, kunci API).
+# Aktifkan sekali per clone:  git config core.hooksPath scripts/git-hooks
+# Butuh gitleaks v8.19 atau lebih baru: https://github.com/gitleaks/gitleaks#installing
+
+if ! command -v gitleaks >/dev/null 2>&1; then
+  echo "gitleaks belum terpasang. Pasang dulu, lalu ulangi commit." >&2
+  echo "Panduan: https://github.com/gitleaks/gitleaks#installing" >&2
+  exit 1
+fi
+
+exec gitleaks git --pre-commit --staged --redact --no-banner .
