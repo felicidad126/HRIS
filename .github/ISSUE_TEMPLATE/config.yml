@@ -1,0 +1,5 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Laporkan celah keamanan
+    url: https://github.com/helonoi/HRIS/security/policy
+    about: Celah keamanan dilaporkan secara privat lewat tab Security, bukan lewat issue publik.

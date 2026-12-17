@@ -1,0 +1,34 @@
+[
+  {"name": "agent:siap", "color": "0e8a16", "description": "Disetujui manusia untuk dikerjakan agent. Hanya dipasang anggota tim"},
+  {"name": "agent:backend", "color": "1d76db", "description": "Dikerjakan backend-dev: model, migrasi, mesin payroll, API"},
+  {"name": "agent:admin-ui", "color": "1d76db", "description": "Dikerjakan admin-ui-dev: panel Filament"},
+  {"name": "agent:mobile", "color": "1d76db", "description": "Dikerjakan mobile-dev: aplikasi Flutter"},
+  {"name": "agent:qa", "color": "1d76db", "description": "Dikerjakan qa-tester: tes dan pemeriksaan"},
+  {"name": "agent:devops", "color": "1d76db", "description": "Dikerjakan devops: CI, deploy, server"},
+
+  {"name": "modul:karyawan", "color": "5319e7", "description": "Modul 1. Data karyawan dan organisasi"},
+  {"name": "modul:dokumen-kontrak", "color": "5319e7", "description": "Modul 2. Dokumen dan kontrak"},
+  {"name": "modul:absensi", "color": "5319e7", "description": "Modul 3. Absensi mobile"},
+  {"name": "modul:jadwal", "color": "5319e7", "description": "Modul 4. Jadwal kerja dan shift"},
+  {"name": "modul:cuti", "color": "5319e7", "description": "Modul 5. Cuti dan izin"},
+  {"name": "modul:lembur", "color": "5319e7", "description": "Modul 6. Lembur"},
+  {"name": "modul:payroll", "color": "5319e7", "description": "Modul 7. Payroll Indonesia"},
+  {"name": "modul:kepatuhan", "color": "5319e7", "description": "Modul 8. Laporan kepatuhan"},
+  {"name": "modul:reimbursement", "color": "5319e7", "description": "Modul 9. Reimbursement dan kasbon"},
+  {"name": "modul:approval", "color": "5319e7", "description": "Modul 10. Approval dan notifikasi"},
+  {"name": "modul:ess", "color": "5319e7", "description": "Modul 11. Aplikasi karyawan (ESS)"},
+  {"name": "modul:dashboard", "color": "5319e7", "description": "Modul 12. Dashboard, laporan, keamanan"},
+  {"name": "modul:fondasi", "color": "5319e7", "description": "Lintas modul: kerangka aplikasi, hak akses, konfigurasi bersama"},
+
+  {"name": "pii", "color": "b60205", "description": "Menyentuh data pribadi. Wajib checklist PDP dan persetujuan PIC PDP"},
+  {"name": "migration", "color": "d93f0b", "description": "Menambah atau mengubah migrasi database"},
+  {"name": "regulasi", "color": "fbca04", "description": "Memakai parameter regulasi. Cantumkan kodenya, jangan angkanya"},
+  {"name": "needs:plan-review", "color": "fbca04", "description": "Rencana agent perlu disetujui lead developer sebelum mulai"},
+  {"name": "needs:accountant", "color": "fbca04", "description": "Butuh pemeriksaan akuntan"},
+  {"name": "needs:legal", "color": "fbca04", "description": "Butuh pemeriksaan legal"},
+  {"name": "approved:dependency", "color": "0e8a16", "description": "Paket pihak ketiga baru sudah disetujui lead developer"},
+  {"name": "approved:accountant", "color": "0e8a16", "description": "Perubahan kasus uji payroll sudah disahkan akuntan"},
+
+  {"name": "tugas", "color": "c5def5", "description": "Tugas teknis"},
+  {"name": "bug", "color": "d73a4a", "description": "Ada yang tidak berjalan semestinya"}
+]

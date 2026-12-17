@@ -1,0 +1,76 @@
+name: Laporan bug
+description: Ada yang tidak berjalan semestinya.
+title: "[bug] "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **Repo ini publik.** Jangan menyertakan data karyawan asli, screenshot berisi data asli, log produksi, atau rahasia. Bila perlu contoh, pakai data fiktif.
+
+        Celah keamanan jangan dilaporkan di sini. Pakai pelaporan privat di tab Security.
+
+  - type: dropdown
+    id: modul
+    attributes:
+      label: Modul
+      options:
+        - 1. Data karyawan dan organisasi
+        - 2. Dokumen dan kontrak
+        - 3. Absensi mobile
+        - 4. Jadwal kerja dan shift
+        - 5. Cuti dan izin
+        - 6. Lembur
+        - 7. Payroll Indonesia
+        - 8. Laporan kepatuhan
+        - 9. Reimbursement dan kasbon
+        - 10. Approval dan notifikasi
+        - 11. Aplikasi karyawan (ESS)
+        - 12. Dashboard, laporan, keamanan
+        - Lintas modul atau tidak tahu
+    validations:
+      required: true
+
+  - type: dropdown
+    id: lingkungan
+    attributes:
+      label: Lingkungan
+      options:
+        - Lokal
+        - Staging
+        - Produksi
+    validations:
+      required: true
+
+  - type: textarea
+    id: kejadian
+    attributes:
+      label: Apa yang terjadi
+    validations:
+      required: true
+
+  - type: textarea
+    id: langkah
+    attributes:
+      label: Langkah untuk mengulang
+      value: |
+        1.
+    validations:
+      required: true
+
+  - type: textarea
+    id: harapan
+    attributes:
+      label: Yang seharusnya terjadi
+    validations:
+      required: true
+
+  - type: checkboxes
+    id: cek
+    attributes:
+      label: Pemeriksaan
+      options:
+        - label: Laporan ini tidak memuat data karyawan asli, log produksi, atau rahasia.
+          required: true
+        - label: Ini bukan celah keamanan. Celah keamanan dilaporkan lewat tab Security.
+          required: true
