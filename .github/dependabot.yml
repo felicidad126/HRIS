@@ -1,8 +1,47 @@
 version: 2
+
+# Dependabot membuat PR saat ada versi baru untuk paket yang sudah dipakai. Setiap PR tetap
+# direview manusia dan harus lulus CI. Paket yang benar-benar baru tetap butuh issue berlabel
+# approved:dependency; Dependabot hanya memperbarui yang sudah ada.
+#
+# cooldown: versi baru baru diusulkan setelah beberapa hari dirilis, supaya rilis yang rusak
+# atau dibajak sempat ditarik lebih dulu. Pembaruan keamanan tidak ikut ditunda.
+
 updates:
-  # Action di workflow dipin ke SHA commit. Dependabot membuat PR saat ada versi baru.
+  # Action di workflow dipin ke SHA commit.
   - package-ecosystem: github-actions
     directory: /
     schedule:
       interval: weekly
     open-pull-requests-limit: 5
+    cooldown:
+      default-days: 7
+
+  # Paket PHP (composer.json dan composer.lock). Versi minor dan patch digabung jadi satu PR
+  # per minggu supaya PR tidak menumpuk. Versi major tetap satu PR per paket, karena sering
+  # butuh perubahan kode.
+  - package-ecosystem: composer
+    directory: /
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 5
+    cooldown:
+      default-days: 7
+      semver-major-days: 14
+    groups:
+      composer-minor-patch:
+        update-types: [minor, patch]
+
+  # Paket npm bawaan kerangka (Vite, Tailwind). Belum dipakai di CI maupun di aplikasi,
+  # jadi cukup dicek sebulan sekali.
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: monthly
+    open-pull-requests-limit: 3
+    cooldown:
+      default-days: 7
+      semver-major-days: 14
+    groups:
+      npm-minor-patch:
+        update-types: [minor, patch]
