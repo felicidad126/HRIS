@@ -3,8 +3,8 @@
 Aplikasi HRIS dan payroll internal untuk satu perusahaan di Indonesia: data karyawan, kontrak,
 absensi lewat HP, cuti, lembur, penggajian (PPh 21, BPJS, THR), dan laporan kepatuhan.
 
-> **Status: persiapan.** Repo ini baru berisi pengaman repo dan skrip bantu. Kode aplikasi belum
-> ada.
+> **Status: fondasi.** Kerangka aplikasi Laravel sudah ada dan bisa dijalankan, tetapi belum ada
+> fitur HRIS.
 
 Kode di repo ini bisa dilihat publik, tetapi **bukan open source**. Tidak ada lisensi yang
 mengizinkan pihak lain memakai, menyalin, atau mendistribusikannya.
@@ -42,6 +42,12 @@ Celah keamanan dilaporkan secara privat, bukan lewat issue. Caranya ada di
 
 | Path | Isi |
 | --- | --- |
+| `app/`, `bootstrap/`, `config/`, `database/`, `public/`, `resources/`, `routes/`, `storage/` | Kerangka aplikasi Laravel 13. Belum ada modul HRIS |
+| `tests/` | Tes aplikasi (Pest). Berjalan di PostgreSQL, bukan SQLite |
+| `composer.json`, `composer.lock` | Daftar paket PHP dan versi yang dikunci |
+| `phpstan.neon`, `pint.json`, `phpunit.xml` | Pengaturan Larastan (level 6), Pint, dan tes |
+| `.env.example` | Contoh pengaturan untuk pengembangan lokal. Bukan nilai server |
+| `.github/workflows/ci.yml` | Memeriksa aplikasi di setiap pull request: paket, migrasi, gaya kode, analisis statis, tes |
 | `.github/workflows/gitleaks.yml` | Memindai rahasia di setiap pull request dan push ke `main` |
 | `.github/CODEOWNERS` | Path yang wajib direview pemilik kode |
 | `.github/dependabot.yml` | Pembaruan otomatis untuk action di workflow |
@@ -64,6 +70,68 @@ Aktifkan hook pre-commit sekali per clone:
 ```bash
 git config core.hooksPath scripts/git-hooks
 ```
+
+## Menjalankan aplikasi di komputer sendiri
+
+Butuh PHP 8.5 (ekstensi `pdo_pgsql`, `intl`, `bcmath`, `zip`, `mbstring`), Composer 2,
+PostgreSQL 18, dan Redis 8. Cara paling mudah untuk dua yang terakhir adalah Docker. Nama
+pengguna dan password di bawah hanya untuk kontainer lokal dan sama dengan `.env.example`.
+
+Jalankan PostgreSQL dan Redis:
+
+```bash
+docker run -d --name hris-pg -e POSTGRES_USER=hris -e POSTGRES_PASSWORD=hris_lokal -e POSTGRES_DB=hris -p 127.0.0.1:5432:5432 postgres:18
+```
+
+```bash
+docker run -d --name hris-redis -p 127.0.0.1:6379:6379 redis:8
+```
+
+Buat database kedua khusus untuk tes. Tes mengosongkan database ini setiap kali dijalankan:
+
+```bash
+docker exec hris-pg createdb -U hris hris_test
+```
+
+Pasang paket dan siapkan pengaturan lokal. File `.env` tidak pernah di-commit:
+
+```bash
+composer install
+```
+
+```bash
+cp .env.example .env
+```
+
+```bash
+php artisan key:generate
+```
+
+Buat tabel, lalu jalankan aplikasinya di `http://localhost:8000`:
+
+```bash
+php artisan migrate
+```
+
+```bash
+php artisan serve
+```
+
+## Pemeriksaan sebelum pull request
+
+```bash
+composer qa
+```
+
+Perintah ini menjalankan tiga pemeriksaan dan berhenti di yang pertama gagal:
+
+1. **Pint** memeriksa gaya penulisan kode. Untuk merapikan otomatis: `vendor/bin/pint`.
+2. **Larastan** (level 6) mencari kesalahan tanpa menjalankan kode.
+3. **Pest** menjalankan tes di database `hris_test` dan Redis.
+
+Workflow `ci` menjalankan hal yang sama di setiap pull request dengan PHP 8.5, PostgreSQL 18, dan
+Redis 8, ditambah `composer validate`, `composer audit`, dan migrasi naik, turun, lalu naik lagi
+di database kosong.
 
 ## Issue dan label
 

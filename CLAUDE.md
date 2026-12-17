@@ -6,10 +6,23 @@ sesi. Penjelasan untuk manusia ada di `README.md`.
 
 ## Keadaan repo sekarang
 
-Kerangka aplikasi Laravel belum dibuat. Yang sudah ada: pengaman repo (`.github/`,
-`.claude/settings.json`, `scripts/agent-guard.sh`), skrip ekspor parameter regulasi, skrip label,
-dan tes untuk skrip itu. PR yang menambahkan kerangka aplikasi ikut memperbarui bagian ini dan
-bagian Perintah.
+Kerangka aplikasi Laravel 13 sudah ada di akar repo, tetapi belum ada fitur HRIS. Belum ada modul
+di `app/Modules/`, panel Filament, login, value object `Rupiah`, maupun layanan parameter
+regulasi. Semuanya dikerjakan lewat issue tersendiri.
+
+Yang sudah diatur kerangka dan harus diikuti kode baru:
+
+- Database bawaan PostgreSQL. Antrean, cache, dan sesi memakai Redis lewat klien predis.
+- Aplikasi dan sesi database berjalan di UTC. Kolom waktu di migrasi memakai `timestampTz()` dan
+  `timestampsTz()`, bukan `timestamp()` dan `timestamps()`. Konversi ke WIB, WITA, atau WIT
+  dilakukan saat menampilkan.
+- Locale `id` dan Faker `id_ID`.
+- Tes memakai Pest dan database `hris_test`. Nama database itu dipaksa di `phpunit.xml`, supaya
+  tes tidak pernah mengosongkan database pengembangan.
+- `config.platform.php` di `composer.json` dikunci ke 8.5.4, versi PHP di Ubuntu 26.04.
+
+Selain itu ada pengaman repo (`.github/`, `.claude/settings.json`, `scripts/agent-guard.sh`),
+skrip ekspor parameter regulasi, skrip label, dan tes untuk skrip itu.
 
 ## Teknologi yang sudah diputuskan
 
@@ -120,13 +133,17 @@ Expenses, Approval, Payroll, Compliance, SelfService, Reporting. Kode tiap modul
 
 ## Perintah
 
-Yang berjalan sekarang:
-
+- `composer install` memasang paket sesuai `composer.lock`.
+- `composer qa` menjalankan Pint (`--test`), Larastan level 6, lalu Pest. Jalankan sebelum membuat
+  PR. Butuh PostgreSQL dengan database `hris_test` dan Redis yang sedang berjalan. Cara
+  menyiapkannya ada di `README.md`.
+- `vendor/bin/pint` merapikan gaya kode. `vendor/bin/pest --filter=<nama>` menjalankan sebagian
+  tes.
+- `php artisan migrate`, lalu `migrate:rollback`, lalu `migrate` lagi harus berjalan bersih untuk
+  setiap migrasi baru. CI menjalankan urutan ini di database kosong.
 - `python3 -m unittest discover -s scripts/tests -v` menjalankan tes skrip di `scripts/`.
 - `git config core.hooksPath scripts/git-hooks` dijalankan sekali per clone, supaya gitleaks
   memeriksa setiap commit.
 
-Ditambahkan oleh PR kerangka aplikasi, lalu didokumentasikan di sini:
-
-- `composer qa` untuk Pint (`--test`), Larastan, dan Pest.
-- `composer qa:payroll` untuk golden test dan mutation test payroll.
+Belum ada: `composer qa:payroll` untuk golden test dan mutation test payroll. Perintah itu
+ditambahkan bersama kerangka tes payroll.
