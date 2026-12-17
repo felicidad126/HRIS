@@ -47,7 +47,9 @@ Celah keamanan dilaporkan secara privat, bukan lewat issue. Caranya ada di
 | `.github/dependabot.yml` | Pembaruan otomatis untuk action di workflow |
 | `.github/labels.json` | Daftar label issue dan PR; disinkronkan oleh workflow `sinkron-label` |
 | `.github/ISSUE_TEMPLATE/` | Templat issue: tugas teknis dan laporan bug |
+| `CLAUDE.md` | Panduan yang dibaca agent Claude Code di setiap sesi: aturan, cara kerja, pembagian peran |
 | `.claude/settings.json` | Izin dan larangan untuk agent Claude Code |
+| `.claude/agents/` | Agent untuk fase 0 sampai 1: `backend-dev` (opus) dan `qa-tester` (sonnet) |
 | `scripts/agent-guard.sh` | Menolak agent mengubah file yang hanya boleh diubah manusia |
 | `scripts/git-hooks/pre-commit` | Menolak commit yang mengandung rahasia |
 | `scripts/ekspor_parameter_regulasi.py` | Mengekspor parameter regulasi terverifikasi dari Notion |
