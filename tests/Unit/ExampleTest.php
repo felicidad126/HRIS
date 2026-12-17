@@ -1,16 +1,6 @@
 <?php
 
-namespace Tests\Unit;
-
-use PHPUnit\Framework\TestCase;
-
-class ExampleTest extends TestCase
-{
-    /**
-     * A basic test example.
-     */
-    public function test_that_true_is_true(): void
-    {
-        $this->assertTrue(true);
-    }
-}
+// Tes Unit berjalan tanpa menyalakan aplikasi. Ganti contoh ini saat tes Unit pertama ditulis.
+test('tes unit berjalan', function () {
+    expect(true)->toBeTrue();
+});
