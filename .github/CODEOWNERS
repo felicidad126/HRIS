@@ -2,36 +2,39 @@
 # Berlaku bila "Require review from Code Owners" aktif di proteksi branch main.
 # Baris yang cocok paling bawah yang dipakai. Satu path per baris.
 #
-# Sementara semua path dipegang lead developer. Tambahkan cadangan lead developer
-# di setiap baris setelah ditunjuk (lihat risiko "Lead developer belum punya cadangan").
+# Pemilik kode: @valkkkk0 (valk, lead developer) dan @felicidad126 (Gregorius Fernando).
+# Persetujuan salah satu sudah cukup. PR yang dibuat agent lewat akun felicidad126
+# direview valkkkk0, dan sebaliknya, karena pembuat PR tidak bisa menyetujui PR-nya sendiri.
+# Pemilik kode wajib punya akses Write ke repo; tanpa itu GitHub menandai baris ini tidak valid.
+# Tambahkan cadangan lead developer setelah ditunjuk (lihat risiko "Lead developer belum punya cadangan").
 
 # Semua file
-*                               @felicidad126
+*                               @valkkkk0 @felicidad126
 
 # Guardrail agent dan CI: agent tidak boleh melonggarkan aturannya sendiri
-/.github/                       @felicidad126
-/.claude/                       @felicidad126
-/CLAUDE.md                      @felicidad126
-/.ai/                           @felicidad126
-/scripts/                       @felicidad126
+/.github/                       @valkkkk0 @felicidad126
+/.claude/                       @valkkkk0 @felicidad126
+/CLAUDE.md                      @valkkkk0 @felicidad126
+/.ai/                           @valkkkk0 @felicidad126
+/scripts/                       @valkkkk0 @felicidad126
 
 # Data regulasi dan kasus uji payroll: hanya manusia, dari baris Notion yang terverifikasi
-/database/data/regulasi/        @felicidad126
-/tests/Fixtures/payroll/        @felicidad126
+/database/data/regulasi/        @valkkkk0 @felicidad126
+/tests/Fixtures/payroll/        @valkkkk0 @felicidad126
 
 # Skema database (termasuk kolom data pribadi)
-/database/migrations/           @felicidad126
+/database/migrations/           @valkkkk0 @felicidad126
 
 # Keamanan aplikasi: hak akses, model (casts/hidden), konfigurasi sensitif
-/app/Policies/                  @felicidad126
-/app/Models/                    @felicidad126
-/config/auth.php                @felicidad126
-/config/session.php             @felicidad126
-/config/filesystems.php         @felicidad126
-/config/logging.php             @felicidad126
+/app/Policies/                  @valkkkk0 @felicidad126
+/app/Models/                    @valkkkk0 @felicidad126
+/config/auth.php                @valkkkk0 @felicidad126
+/config/session.php             @valkkkk0 @felicidad126
+/config/filesystems.php         @valkkkk0 @felicidad126
+/config/logging.php             @valkkkk0 @felicidad126
 
 # Dependensi
-/composer.json                  @felicidad126
-/composer.lock                  @felicidad126
-/mobile/pubspec.yaml            @felicidad126
-/mobile/pubspec.lock            @felicidad126
+/composer.json                  @valkkkk0 @felicidad126
+/composer.lock                  @valkkkk0 @felicidad126
+/mobile/pubspec.yaml            @valkkkk0 @felicidad126
+/mobile/pubspec.lock            @valkkkk0 @felicidad126
