@@ -1,0 +1,97 @@
+name: ci
+
+# Memeriksa aplikasi Laravel di setiap pull request dan push ke main: composer.json dan
+# composer.lock, celah keamanan paket, migrasi naik-turun-naik di PostgreSQL kosong, lalu
+# `composer qa` (Pint, Larastan, Pest). Versinya mengikuti server: PHP 8.5, PostgreSQL 18,
+# Redis 8. Tanpa filter path, supaya workflow ini aman dijadikan status check wajib.
+#
+# Nama pengguna dan password database di bawah hanya untuk kontainer sekali pakai di runner,
+# sama dengan nilai contoh di .env.example. Bukan rahasia dan bukan nilai server.
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  qa:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+
+    services:
+      postgres:
+        image: postgres:18
+        env:
+          POSTGRES_USER: hris
+          POSTGRES_PASSWORD: hris_lokal
+          POSTGRES_DB: hris
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U hris -d hris"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 12
+      redis:
+        image: redis:8
+        ports:
+          - 6379:6379
+        options: >-
+          --health-cmd "redis-cli ping"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 12
+
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Pasang PHP 8.5
+        uses: shivammathur/setup-php@f3e473d116dcccaddc5834248c87452386958240 # 2.37.2
+        with:
+          php-version: '8.5'
+          extensions: pdo_pgsql, pgsql, intl, bcmath, zip, mbstring
+          coverage: none
+          tools: composer:v2
+
+      - name: Versi
+        run: |
+          php --version
+          composer --version
+
+      - name: Periksa composer.json dan composer.lock
+        run: composer validate --strict
+
+      - name: Pasang paket sesuai composer.lock
+        run: composer install --no-interaction --no-progress --prefer-dist
+
+      - name: Periksa celah keamanan paket yang sudah diketahui
+        run: composer audit
+
+      - name: Siapkan .env dari contoh
+        run: |
+          cp .env.example .env
+          php artisan key:generate --ansi
+
+      - name: Ringkasan aplikasi
+        run: php artisan about
+
+      - name: Migrasi naik, turun, lalu naik lagi di database kosong
+        run: |
+          php artisan migrate --force
+          php artisan migrate:rollback --force
+          php artisan migrate --force
+
+      - name: Buat database untuk tes
+        run: php -r 'new PDO("pgsql:host=127.0.0.1;port=5432;dbname=hris", "hris", "hris_lokal")->exec("create database hris_test");'
+
+      - name: Pint, Larastan, dan Pest
+        run: composer qa
