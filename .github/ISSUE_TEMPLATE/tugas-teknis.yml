@@ -1,0 +1,121 @@
+name: Tugas teknis
+description: Satu tugas kecil untuk agent atau developer. Satu issue = satu branch = satu PR.
+title: "[modul] "
+labels: ["tugas"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **Repo ini publik: isi issue bisa dibaca siapa saja.** Jangan menulis data karyawan asli, rahasia (password, token, kunci), atau konfigurasi khusus perusahaan seperti komponen gaji, bank, dan batas approval. Cukup rujuk halaman Notion-nya.
+
+        Agent hanya mengerjakan issue yang sudah diberi label `agent:siap`. Label itu dipasang lead developer setelah issue lengkap.
+
+  - type: dropdown
+    id: modul
+    attributes:
+      label: Modul
+      options:
+        - 1. Data karyawan dan organisasi
+        - 2. Dokumen dan kontrak
+        - 3. Absensi mobile
+        - 4. Jadwal kerja dan shift
+        - 5. Cuti dan izin
+        - 6. Lembur
+        - 7. Payroll Indonesia
+        - 8. Laporan kepatuhan
+        - 9. Reimbursement dan kasbon
+        - 10. Approval dan notifikasi
+        - 11. Aplikasi karyawan (ESS)
+        - 12. Dashboard, laporan, keamanan
+        - Lintas modul atau fondasi
+    validations:
+      required: true
+
+  - type: dropdown
+    id: pelaksana
+    attributes:
+      label: Pelaksana
+      options:
+        - Belum ditentukan
+        - backend-dev
+        - admin-ui-dev
+        - mobile-dev
+        - qa-tester
+        - devops
+        - Developer manusia
+      default: 0
+    validations:
+      required: true
+
+  - type: textarea
+    id: tujuan
+    attributes:
+      label: Tujuan
+      description: Apa yang ingin dicapai, dalam satu atau dua kalimat.
+    validations:
+      required: true
+
+  - type: textarea
+    id: kriteria
+    attributes:
+      label: Kriteria selesai
+      description: Hal yang bisa diuji. Setiap poin dibuktikan dengan tes.
+      value: |
+        - [ ]
+    validations:
+      required: true
+
+  - type: textarea
+    id: folder-boleh
+    attributes:
+      label: Folder yang boleh diubah
+      placeholder: app/Modules/Leave/, tests/Feature/Leave/
+    validations:
+      required: true
+
+  - type: textarea
+    id: folder-dilarang
+    attributes:
+      label: Folder yang tidak boleh diubah
+      value: |
+        database/data/regulasi/
+        tests/Fixtures/payroll/
+        .github/
+        .claude/
+    validations:
+      required: true
+
+  - type: textarea
+    id: parameter
+    attributes:
+      label: Kode parameter regulasi
+      description: Kode dari database Parameter Regulasi di Notion (kolom Kode), misalnya bpjs_tk.jp.batas_upah. Tulis kodenya saja, jangan angkanya.
+    validations:
+      required: false
+
+  - type: textarea
+    id: tes
+    attributes:
+      label: Tes yang wajib ada
+    validations:
+      required: true
+
+  - type: input
+    id: rujukan
+    attributes:
+      label: Rujukan Notion
+      description: Tautan halaman modul atau keputusan terkait, bila ada.
+    validations:
+      required: false
+
+  - type: checkboxes
+    id: cek
+    attributes:
+      label: Pemeriksaan
+      options:
+        - label: Issue ini tidak memuat data karyawan asli, rahasia, atau konfigurasi khusus perusahaan.
+          required: true
+        - label: Menyentuh data pribadi. Tambahkan label `pii`.
+        - label: Menambah atau mengubah migrasi. Tambahkan label `migration`.
+        - label: Memakai parameter regulasi. Tambahkan label `regulasi`.
+        - label: Butuh paket pihak ketiga baru. Tunggu label `approved:dependency` sebelum dipasang.

@@ -45,10 +45,13 @@ Celah keamanan dilaporkan secara privat, bukan lewat issue. Caranya ada di
 | `.github/workflows/gitleaks.yml` | Memindai rahasia di setiap pull request dan push ke `main` |
 | `.github/CODEOWNERS` | Path yang wajib direview pemilik kode |
 | `.github/dependabot.yml` | Pembaruan otomatis untuk action di workflow |
+| `.github/labels.json` | Daftar label issue dan PR; disinkronkan oleh workflow `sinkron-label` |
+| `.github/ISSUE_TEMPLATE/` | Templat issue: tugas teknis dan laporan bug |
 | `.claude/settings.json` | Izin dan larangan untuk agent Claude Code |
 | `scripts/agent-guard.sh` | Menolak agent mengubah file yang hanya boleh diubah manusia |
 | `scripts/git-hooks/pre-commit` | Menolak commit yang mengandung rahasia |
 | `scripts/ekspor_parameter_regulasi.py` | Mengekspor parameter regulasi terverifikasi dari Notion |
+| `scripts/sinkron_label.py` | Membuat dan memperbarui label repo dari `.github/labels.json` |
 | `scripts/tests/` | Tes untuk skrip di `scripts/` |
 
 ## Menyiapkan clone
@@ -59,6 +62,22 @@ Aktifkan hook pre-commit sekali per clone:
 ```bash
 git config core.hooksPath scripts/git-hooks
 ```
+
+## Issue dan label
+
+Tugas teknis dicatat di GitHub Issues (keputusan A5). Notion tetap untuk keputusan, tugas manusia,
+dan ringkasan progres per modul.
+
+- Buat issue lewat templat **Tugas teknis** atau **Laporan bug**. Issue kosong dimatikan.
+- Repo ini publik. Isi issue tidak boleh memuat data karyawan asli, rahasia, atau konfigurasi
+  khusus perusahaan. Rujuk halaman Notion bila perlu.
+- **Agent hanya mengerjakan issue berlabel `agent:siap`.** Label ini dipasang lead developer
+  setelah issue lengkap.
+- Label lain: `agent:*` (pelaksana), `modul:*` (modul MVP), `pii`, `migration`, `regulasi`,
+  `needs:*`, dan `approved:*`. Daftar lengkapnya di `.github/labels.json`.
+- Untuk mengubah label, ubah `.github/labels.json` lewat pull request. Setelah digabung,
+  workflow `sinkron-label` membuat atau memperbarui label. Label yang dihapus dari file tidak
+  ikut terhapus di repo; hapus manual bila perlu.
 
 ## Data regulasi
 
