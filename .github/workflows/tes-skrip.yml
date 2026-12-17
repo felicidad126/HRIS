@@ -1,0 +1,28 @@
+name: tes-skrip
+
+# Menjalankan tes untuk skrip di scripts/ (misalnya skrip ekspor Parameter Regulasi).
+# Tes hanya memakai pustaka bawaan Python dan data fiktif. Tanpa filter path, supaya
+# workflow ini aman dijadikan status check wajib.
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  unittest:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Versi Python
+        run: python3 --version
+
+      - name: Jalankan tes skrip
+        run: python3 -m unittest discover -s scripts/tests -v
