@@ -6,7 +6,7 @@ body:
   - type: markdown
     attributes:
       value: |
-        **Repo ini publik: isi issue bisa dibaca siapa saja.** Jangan menulis data karyawan asli, rahasia (password, token, kunci), atau konfigurasi khusus perusahaan seperti komponen gaji, bank, dan batas approval. Cukup rujuk halaman Notion-nya.
+        **Repo ini publik: isi issue bisa dibaca siapa saja.** Jangan menulis data karyawan asli, rahasia (password, token, kunci), atau konfigurasi khusus perusahaan seperti komponen gaji, bank, dan batas approval. Cukup rujuk halaman Docmost-nya.
 
         Agent hanya mengerjakan issue yang sudah diberi label `agent:siap`. Label itu dipasang lead developer setelah issue lengkap.
 
@@ -103,8 +103,8 @@ body:
   - type: input
     id: rujukan
     attributes:
-      label: Rujukan Notion
-      description: Tautan halaman modul atau keputusan terkait, bila ada.
+      label: Rujukan Docmost
+      description: Tautan halaman Docmost untuk modul atau keputusan terkait, bila ada.
     validations:
       required: false
 

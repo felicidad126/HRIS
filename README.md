@@ -135,12 +135,19 @@ di database kosong.
 
 ## Issue dan label
 
-Tugas teknis dicatat di GitHub Issues (keputusan A5). Notion tetap untuk keputusan, tugas manusia,
-dan ringkasan progres per modul.
+Tugas teknis dicatat di GitHub Issues (keputusan A5). Koordinasi internal dipisah dari repo publik
+ini:
+
+- **Docmost internal** untuk keputusan, catatan riset, dan ringkasan progres per modul. Halaman lama
+  dari Notion diarsipkan di sana.
+- **Board GitHub Projects privat** milik organisasi untuk tugas manusia (manajemen, HR, keuangan,
+  legal). Tugas di board dibuat sebagai draft item. Jangan dikonversi menjadi issue di repo ini,
+  karena isinya akan terbuka untuk umum.
+- **Notion** hanya untuk database Parameter Regulasi, sumber skrip ekspor di bawah.
 
 - Buat issue lewat templat **Tugas teknis** atau **Laporan bug**. Issue kosong dimatikan.
 - Repo ini publik. Isi issue tidak boleh memuat data karyawan asli, rahasia, atau konfigurasi
-  khusus perusahaan. Rujuk halaman Notion bila perlu.
+  khusus perusahaan. Rujuk halaman Docmost bila perlu.
 - **Agent hanya mengerjakan issue berlabel `agent:siap`.** Label ini dipasang lead developer
   setelah issue lengkap.
 - Label lain: `agent:*` (pelaksana), `modul:*` (modul MVP), `pii`, `migration`, `regulasi`,
